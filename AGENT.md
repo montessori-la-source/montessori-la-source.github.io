@@ -2,6 +2,10 @@
 
 Static site for École Montessori La Source, deployed via GitHub Pages. Plain HTML/CSS/JS, no build step, no framework, no package manager.
 
+## Workflow
+
+Every change — no matter how small — must go through a pull request. Never push directly to `main`. Each PR automatically gets a site preview (see Deployment) posted as a comment, so changes can be reviewed live before merging. All CI checks must pass before a PR can be merged — in particular the formatter/linter check `npx --yes oxfmt --check .` (see Formatting); run `npx --yes oxfmt .` locally to fix any issues.
+
 ## Structure
 
 - `*.html` — one file per page (`index.html`, `projet-pedagogique.html`, `equipe.html`, `vie-scolaire.html`, `inscriptions.html`, `contact.html`)
@@ -26,7 +30,7 @@ Then open `http://localhost:8000/index.html`. A plain `file://` open also works 
 
 ## Deployment
 
-GitHub Pages serves the site from the `gh-pages` branch, **not** `main`. On every push to `main`, `.github/workflows/deploy.yml` copies the deployed files (`*.html`, `assets/`, plus a `.nojekyll`) onto `gh-pages` and writes the `CNAME` (custom domain) at the root of the deployed branch only — `CNAME` is not stored on `main` and never appears in PR previews. This triggers the Pages build. Internal files (`AGENT.md`, `CLAUDE.md`, `README.md`, `.github/`, `reference-shots/`) are never deployed. Never edit `gh-pages` directly — all changes belong on `main`.
+GitHub Pages serves the site from the `gh-pages` branch, **not** `main`. On every push to `main`, `.github/workflows/deploy.yml` copies the deployed files (`*.html`, `assets/`, plus a `.nojekyll`) onto `gh-pages` and writes the `CNAME` (custom domain) at the root of the deployed branch only — `CNAME` is not stored on `main` and never appears in PR previews. This triggers the Pages build. Internal files (`AGENT.md`, `README.md`, `.github/`, `reference-shots/`) are never deployed. Never edit `gh-pages` directly — all changes belong on `main`.
 
 Pull requests get an automatic preview deployed to `https://www.ecolemontessorilasource.fr/pr-preview/pr-<N>/` by `.github/workflows/pr-preview.yml` (via [pr-preview-action](https://github.com/rossjrw/pr-preview-action)), which also posts a comment on the PR with the preview link. Previews live in the `pr-preview/` directory on `gh-pages` (preserved by the deploy workflow) and are removed when the PR is closed. Previews only work for same-repo branches, not forks.
 
