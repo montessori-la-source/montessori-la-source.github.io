@@ -8,7 +8,7 @@ Static site for École Montessori La Source, deployed via GitHub Pages. Plain HT
 - `assets/css/style.css` — shared styles
 - `assets/js/layout.js` — `<site-header>` / `<site-footer>` custom elements (Web Components) that render the shared nav and footer markup, so it isn't duplicated across pages. `<site-header current="PAGE_KEY">` sets the underlined active nav link; `PAGE_KEY` is the filename without `.html` (e.g. `index`, `projet-pedagogique`).
 - `assets/images/` — site images. Some are licensed stock/AI-generated assets (hero watercolor background, two images on the "Projet pédagogique" page) — confirm licensing before replacing or reusing them elsewhere.
-- `reference-shots/` — screenshots kept for visual comparison against the original site; not part of the deployed site.
+- `reference-shots/` — screenshots kept for visual comparison against the original site; not part of the deployed site (excluded from deployment, see below).
 
 ## Conventions
 
@@ -23,6 +23,10 @@ python3 -m http.server 8000
 ```
 
 Then open `http://localhost:8000/index.html`. A plain `file://` open also works since `layout.js` doesn't use `fetch`.
+
+## Deployment
+
+GitHub Pages serves the site from the `gh-pages` branch, **not** `main`. On every push to `main`, `.github/workflows/deploy.yml` copies the deployed files (`*.html`, `assets/`, `CNAME`, plus a `.nojekyll`) onto `gh-pages`, which triggers the Pages build. Internal files (`AGENT.md`, `CLAUDE.md`, `README.md`, `.github/`, `reference-shots/`) are never deployed. Never edit `gh-pages` directly — all changes belong on `main`.
 
 ## Formatting
 

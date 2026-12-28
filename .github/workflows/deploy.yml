@@ -1,0 +1,54 @@
+name: Deploy site
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: deploy-gh-pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Publish site content to gh-pages
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          # Stage only the files that belong to the deployed site.
+          STAGE="$(mktemp -d)"
+          cp -a assets CNAME ./*.html "$STAGE/"
+          touch "$STAGE/.nojekyll"
+
+          # Fetch any existing gh-pages branch, but keep pr-preview/ from PR
+          # previews untouched.
+          git fetch --depth=1 --no-tags origin +refs/heads/gh-pages:refs/remotes/origin/gh-pages || true
+
+          if git rev-parse --verify -q refs/remotes/origin/gh-pages >/dev/null; then
+            git switch --force-create gh-pages refs/remotes/origin/gh-pages
+            find . -mindepth 1 -maxdepth 1 ! -name .git ! -name pr-preview -exec rm -rf {} +
+            cp -a "$STAGE"/. .
+            git add -A
+            if git diff --cached --quiet; then
+              echo "No site changes to deploy."
+            else
+              git commit -m "Deploy site from ${GITHUB_SHA}"
+              git push origin gh-pages
+            fi
+          else
+            cd "$STAGE"
+            git init -q -b gh-pages
+            git add -A
+            git commit -q -m "Deploy site from ${GITHUB_SHA}"
+            git push "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" gh-pages:gh-pages
+          fi
