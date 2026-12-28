@@ -203,6 +203,14 @@ main li {
   text-align: justify;
 }
 
+.section-flex img.img-bienvenue {
+  width: 500px;
+  max-width: 500px;
+  margin: 0 auto;
+  display: block;
+  border-radius: 6px;
+}
+
 .schedule-table {
   width: 100%;
   max-width: 400px;
