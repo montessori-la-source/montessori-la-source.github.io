@@ -25,9 +25,13 @@ jobs:
           git config --global user.name "github-actions[bot]"
           git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          # Stage only the files that belong to the deployed site.
+          # Stage only the files that belong to the deployed site. The CNAME
+          # (custom domain) lives only at the root of the deployed branch and is
+          # generated here — it is not stored on main and never duplicated in
+          # PR previews.
           STAGE="$(mktemp -d)"
-          cp -a assets CNAME ./*.html "$STAGE/"
+          cp -a assets ./*.html "$STAGE/"
+          printf 'www.ecolemontessorilasource.fr' > "$STAGE/CNAME"
           touch "$STAGE/.nojekyll"
 
           # Fetch any existing gh-pages branch, but keep pr-preview/ from PR

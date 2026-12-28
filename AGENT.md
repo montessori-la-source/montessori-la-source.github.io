@@ -26,7 +26,7 @@ Then open `http://localhost:8000/index.html`. A plain `file://` open also works 
 
 ## Deployment
 
-GitHub Pages serves the site from the `gh-pages` branch, **not** `main`. On every push to `main`, `.github/workflows/deploy.yml` copies the deployed files (`*.html`, `assets/`, `CNAME`, plus a `.nojekyll`) onto `gh-pages`, which triggers the Pages build. Internal files (`AGENT.md`, `CLAUDE.md`, `README.md`, `.github/`, `reference-shots/`) are never deployed. Never edit `gh-pages` directly — all changes belong on `main`.
+GitHub Pages serves the site from the `gh-pages` branch, **not** `main`. On every push to `main`, `.github/workflows/deploy.yml` copies the deployed files (`*.html`, `assets/`, plus a `.nojekyll`) onto `gh-pages` and writes the `CNAME` (custom domain) at the root of the deployed branch only — `CNAME` is not stored on `main` and never appears in PR previews. This triggers the Pages build. Internal files (`AGENT.md`, `CLAUDE.md`, `README.md`, `.github/`, `reference-shots/`) are never deployed. Never edit `gh-pages` directly — all changes belong on `main`.
 
 Pull requests get an automatic preview deployed to `https://www.ecolemontessorilasource.fr/pr-preview/pr-<N>/` by `.github/workflows/pr-preview.yml` (via [pr-preview-action](https://github.com/rossjrw/pr-preview-action)), which also posts a comment on the PR with the preview link. Previews live in the `pr-preview/` directory on `gh-pages` (preserved by the deploy workflow) and are removed when the PR is closed. Previews only work for same-repo branches, not forks.
 
