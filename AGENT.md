@@ -4,7 +4,7 @@ Static site for École Montessori La Source, deployed via GitHub Pages. Plain HT
 
 ## Workflow
 
-Every change — no matter how small — must go through a pull request. Never push directly to `main`. Each PR automatically gets a site preview (see Deployment) posted as a comment, so changes can be reviewed live before merging.
+Every change — no matter how small — must go through a pull request. Never push directly to `main`. Each PR automatically gets a site preview (see Deployment) posted as a comment, so changes can be reviewed live before merging. All CI checks must pass before a PR can be merged — in particular the formatter/linter check `npx --yes oxfmt --check .` (see Formatting); run `npx --yes oxfmt .` locally to fix any issues.
 
 ## Structure
 
