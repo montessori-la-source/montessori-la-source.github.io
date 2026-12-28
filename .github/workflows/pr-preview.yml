@@ -26,7 +26,10 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p site
-          cp -a assets CNAME ./*.html site/
+          # CNAME is only needed at the root of gh-pages (deploy workflow);
+          # JamesIves' deploy action preserves CNAME files, so copying it here
+          # would leave a stray pr-preview/pr-N/CNAME on preview removal.
+          cp -a assets ./*.html site/
 
       - name: Deploy preview
         uses: rossjrw/pr-preview-action@v1
